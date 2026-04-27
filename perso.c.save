@@ -1,0 +1,76 @@
+#include "perso.h"
+#include <stdio.h>
+
+
+void initPerso(Perso *p, SDL_Renderer *renderer, const char *imgPath, int x) {
+    SDL_Surface *img = IMG_Load(imgPath);
+    if (!img) {
+        printf("Erreur image: %s\n", IMG_GetError());
+        return;
+    }
+
+    p->sprite = SDL_CreateTextureFromSurface(renderer, img);
+    SDL_FreeSurface(img);
+
+    p->posScreen.x = x;
+    p->posScreen.y = 300;
+    p->posScreen.w = 64;
+    p->posScreen.h = 64;
+
+    p->posSprite.x = 0;
+    p->posSprite.y = 0;
+    p->posSprite.w = 64;
+    p->posSprite.h = 64;
+
+    p->frame = 0;
+    p->nbFrames = 4;
+    p->vitesse = 5;
+
+    p->vies = 3;
+    p->score = 0;
+}
+
+
+void afficherPerso(Perso p, SDL_Renderer *renderer) {
+    SDL_RenderCopy(renderer, p.sprite, &p.posSprite, &p.posScreen);
+}
+
+
+
+void animerPerso(Perso *p) {
+    p->frame++;
+    if (p->frame >= p->nbFrames)
+        p->frame = 0;
+
+    p->posSprite.x = p->frame * p->posSprite.w;
+}
+
+
+void deplacerPerso1(Perso *p, const Uint8 *keystate) {
+    if (keystate[SDL_SCANCODE_RIGHT])
+        p->posScreen.x += p->vitesse;
+
+    if (keystate[SDL_SCANCODE_LEFT])
+        p->posScreen.x -= p->vitesse;
+
+    if (keystate[SDL_SCANCODE_UP])
+        p->posScreen.y -= p->vitesse;
+
+    if (keystate[SDL_SCANCODE_DOWN])
+        p->posScreen.y += p->vitesse;
+}
+
+
+void deplacerPerso2(Perso *p, const Uint8 *keystate) {
+    if (keystate[SDL_SCANCODE_D])
+        p->posScreen.x += p->vitesse;
+
+    if (keystate[SDL_SCANCODE_Q])
+        p->posScreen.x -= p->vitesse;
+
+    if (keystate[SDL_SCANCODE_Z])
+        p->posScreen.y -= p->vitesse;
+
+    if (keystate[SDL_SCANCODE_S])
+        p->posScreen.y += p->vitesse;
+}
